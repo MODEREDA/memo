@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="rose">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الصغير | هدية خاصة للملكة ميمو</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Theme Tokens */
+        :root, [data-theme="rose"] {
+            --bg-gradient: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fce7f3 100%);
+            --primary: #e11d48;
+            --primary-soft: #fb7185;
+            --primary-light: #ffe4e6;
+            --accent: #be123c;
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --text-main: #4c0519;
+            --text-muted: #9f1239;
+        }
+
+        [data-theme="lavender"] {
+            --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fae8ff 100%);
+            --primary: #7c3aed;
+            --primary-soft: #a78bfa;
+            --primary-light: #ede9fe;
+            --accent: #5b21b6;
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --text-main: #2e1065;
+            --text-muted: #6d28d9;
+        }
+
+        [data-theme="blue"] {
+            --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0f2fe 100%);
+            --primary: #2563eb;
+            --primary-soft: #60a5fa;
+            --primary-light: #dbeafe;
+            --accent: #1d4ed8;
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --text-main: #172554;
+            --text-muted: #1e40af;
+        }
+
+        [data-theme="sage"] {
+            --bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #ecfdf5 100%);
+            --primary: #059669;
+            --primary-soft: #34d399;
+            --primary-light: #d1fae5;
+            --accent: #047857;
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --text-main: #064e3b;
+            --text-muted: #065f46;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.35s ease;
+        }
+
+        .font-poetic {
+            font-family: 'Amiri', serif;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.09);
+        }
+
+        .theme-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -8px var(--primary-soft);
+        }
+
+        .theme-text { color: var(--primary); }
+        .theme-text-muted { color: var(--text-muted); }
+        .theme-bg-light { background-color: var(--primary-light); }
+        .theme-border { border-color: var(--primary-soft); }
+
+        /* Floating Hearts */
+        .heart-particle {
+            position: fixed;
+            bottom: -24px;
+            color: var(--primary-soft);
+            opacity: 0.45;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(-112vh) scale(1.2) rotate(22deg); opacity: 0; }
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 22px 12px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.02) rotate(0deg) !important;
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Vinyl Spin */
+        .vinyl-spin {
+            animation: spin 8s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Letter Collapse */
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.7s ease, opacity 0.5s ease;
+        }
+        .letter-content.open {
+            max-height: 1200px;
+            opacity: 1;
+        }
+
+        /* Lock Screen Shake */
+        .shake {
+            animation: shake 0.38s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* WhatsApp Bubbles */
+        .wa-bg {
+            background-color: #efeae2;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+        .wa-bubble-me {
+            background-color: #d9fdd3;
+            border-radius: 14px 4px 14px 14px;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+        }
+        .wa-bubble-her {
+            background-color: #ffffff;
+            border-radius: 4px 14px 14px 14px;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-pink-200">
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-gray-900/90 text-white text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+        تم النسخ بنجاح ❤️
+    </div>
+
+    <!-- ==================== 1. PASSWORD LOCK SCREEN ==================== -->
+    <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-2xl bg-white/45 transition-all duration-700">
+        <div id="lock-card" class="glass-card w-full max-w-md rounded-3xl p-8 text-center">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full theme-bg-light flex items-center justify-center">
+                <i data-lucide="crown" class="w-10 h-10 theme-text"></i>
+            </div>
+            <h1 class="font-poetic text-3xl sm:text-4xl font-bold mb-2">
+                هدية خاصة لـ <span class="theme-text">الملكة ميمو</span> 👑❤️
+            </h1>
+            <p class="theme-text-muted text-sm sm:text-base mb-6">
+                ادخلي الباسورد يا ملكة عشان تفتحي هديتك ✨
+            </p>
+
+            <form id="unlock-form" class="space-y-4">
+                <input
+                    type="password"
+                    id="password-input"
+                    placeholder="مثال: 23/4"
+                    autocomplete="off"
+                    class="w-full px-5 py-3.5 rounded-2xl bg-white/95 border border-pink-200 focus:outline-none focus:ring-2 focus:ring-rose-400 text-center text-lg tracking-widest"
+                >
+                <p id="password-error" class="text-rose-600 text-sm hidden font-semibold">
+                    الباسورد مش صح يا ملكة، جربي تاني 💔
+                </p>
+                <button type="submit" class="theme-btn w-full py-3.5 rounded-2xl font-bold text-lg flex items-center justify-center gap-2">
+                    <i data-lucide="unlock" class="w-5 h-5"></i>
+                    <span>افتحي الهدية</span>
+                </button>
+            </form>
+            <p class="text-xs opacity-70 mt-5">تلميح: تاريخ عيد ميلادك يا ملكة 🎂</p>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-24 opacity-0 pointer-events-none transition-opacity duration-700">
+
+        <!-- Theme Switcher & Collapsed Link Helper Toggle -->
+        <div class="fixed bottom-5 left-5 z-40 flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            <button id="toggle-tools-btn" type="button" class="theme-btn px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm font-bold">
+                <i data-lucide="link-2" class="w-4 h-4"></i>
+                <span>أدوات سريعة للروابط</span>
+            </button>
+            <div class="glass-card px-3 py-2 rounded-full flex items-center gap-1.5 shadow-lg" aria-label="تغيير اللون">
+                <button type="button" data-theme-btn="rose" title="وردي" class="w-6 h-6 rounded-full bg-rose-600 border-2 border-white"></button>
+                <button type="button" data-theme-btn="lavender" title="لافندر" class="w-6 h-6 rounded-full bg-violet-600 border-2 border-white"></button>
+                <button type="button" data-theme-btn="blue" title="أزرق" class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white"></button>
+                <button type="button" data-theme-btn="sage" title="أخضر هادي" class="w-6 h-6 rounded-full bg-emerald-600 border-2 border-white"></button>
+            </div>
+        </div>
+
+        <!-- Collapsed Quick Link Tools Drawer -->
+        <section id="link-tools-panel" class="glass-card rounded-3xl p-5 sm:p-6 border border-white/80 hidden space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 font-bold theme-text">
+                    <i data-lucide="wand-2" class="w-5 h-5"></i>
+                    <span>أدوات سريعة للروابط (تحويل Google Drive إلى رابط عرض مباشر)</span>
+                </div>
+                <button id="close-tools-btn" type="button" class="p-1.5 rounded-full hover:bg-white/70" aria-label="إغلاق">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <select id="tool-target" class="px-3 py-2.5 rounded-xl bg-white/90 border border-pink-200 text-sm font-semibold">
+                    <option value="best">أحلى صورة ليها</option>
+                    <option value="bouquet">صورة بوكيه المنيا</option>
+                    <option value="gallery">إضافة صورة للألبوم</option>
+                    <option value="audio">رابط أغنية MP3</option>
+                </select>
+                <input
+                    id="tool-drive-input"
+                    type="text"
+                    placeholder="الصق رابط Google Drive هنا..."
+                    class="md:col-span-2 px-4 py-2.5 rounded-xl bg-white/90 border border-pink-200 text-sm"
+                >
+                <button id="tool-apply-btn" type="button" class="theme-btn px-4 py-2.5 rounded-xl text-sm font-bold">
+                    تحويل وعرض
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold theme-text-muted">
+                    <span>انسخ كود GIFT_CONFIG ده وثبّته في أول الـ script جوه الملف:</span>
+                    <button id="copy-config-btn" type="button" class="px-3 py-1 rounded-lg bg-white/90 border border-pink-200 theme-text hover:bg-white">
+                        نسخ الكود
+                    </button>
+                </div>
+                <pre id="config-snippet" dir="ltr" class="text-left text-xs bg-gray-900 text-rose-100 p-4 rounded-2xl overflow-x-auto leading-relaxed"></pre>
+            </div>
+        </section>
+
+        <!-- ==================== 2. HERO & LIVE COUNTERS ==================== -->
+        <section class="text-center pt-4 sm:pt-8 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-sm font-semibold theme-text">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>هدية معمولة بكل حب عشانك</span>
+            </div>
+
+            <h1 class="font-poetic text-4xl sm:text-6xl font-bold leading-tight">
+                إلى <span class="theme-text">الملكة ميمو</span> 👑❤️
+            </h1>
+
+            <p class="text-base sm:text-lg theme-text-muted max-w-2xl mx-auto leading-relaxed">
+                عملتلك المكان الصغير ده عشان يكون ذكرى لينا دايماً، كل لحظة فيه، كل رسالة وكل صورة بتفكرني قد إيه أنا محظوظ بوجودك في حياتي.
+            </p>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto mt-6">
+                <p class="text-sm sm:text-base font-bold theme-text-muted mb-5 flex items-center justify-center gap-2">
+                    <i data-lucide="heart" class="w-4 h-4 theme-text fill-current"></i>
+                    <span>من يوم ما قولتيلي "وأنا" وبقينا سوا (٧/١١/٢٠٢٦):</span>
+                </p>
+
+                <div class="grid grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white/80 rounded-2xl p-3 shadow-sm">
+                        <div id="cnt-love-days" class="text-2xl sm:text-3xl font-extrabold theme-text">0</div>
+                        <div class="text-xs font-semibold opacity-75">يوم</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3 shadow-sm">
+                        <div id="cnt-love-hours" class="text-2xl sm:text-3xl font-extrabold theme-text">0</div>
+                        <div class="text-xs font-semibold opacity-75">ساعة</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3 shadow-sm">
+                        <div id="cnt-love-minutes" class="text-2xl sm:text-3xl font-extrabold theme-text">0</div>
+                        <div class="text-xs font-semibold opacity-75">دقيقة</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-3 shadow-sm">
+                        <div id="cnt-love-seconds" class="text-2xl sm:text-3xl font-extrabold theme-text">0</div>
+                        <div class="text-xs font-semibold opacity-75">ثانية</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-pink-200/60">
+                    <div class="bg-white/65 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-bold theme-text-muted mb-1">نعرف بعض من (٢/١١/٢٠٢٥)</div>
+                        <div id="cnt-know-text" class="text-sm sm:text-base font-extrabold theme-text">0 يوم • 0 ساعة • 0 د</div>
+                    </div>
+                    <div class="bg-white/65 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-bold theme-text-muted mb-1">من يوم الاعتراف (٢٥/٦/٢٠٢٦)</div>
+                        <div id="cnt-confess-text" class="text-sm sm:text-base font-extrabold theme-text">0 يوم • 0 ساعة • 0 د</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. OUR SONG ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                    <div id="vinyl-disc" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-gray-900 via-gray-800 to-black shadow-2xl flex items-center justify-center border-4 border-white/70 vinyl-spin vinyl-paused">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full theme-bg-light border-4 border-gray-900 flex items-center justify-center">
+                            <i data-lucide="music" class="w-7 h-7 theme-text"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 text-center md:text-right space-y-4 w-full">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-bg-light theme-text text-xs font-bold">
+                        <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+                        <span>الأغنية اللي بتفكرني بيكي</span>
+                    </div>
+                    <h2 class="font-poetic text-3xl sm:text-4xl font-bold">شوفت كلام في رمشك</h2>
+                    <p class="theme-text-muted text-sm sm:text-base leading-relaxed">
+                        كل ما بسمع الأغنية دي ببتسم لوحدي، وبفتكر صوتك وضحكتك وكل تفصيلة صغيرة بينا.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                        <button id="play-song-btn" type="button" class="theme-btn px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 shadow-md">
+                            <i id="play-icon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            <span id="play-text">اسمعي الأغنية</span>
+                        </button>
+                        <span id="song-status" class="text-xs theme-text-muted font-semibold"></span>
+                    </div>
+                    <audio id="audio-player" class="hidden" loop preload="none"></audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. BEST PHOTO SPOTLIGHT ==================== -->
+        <section class="text-center space-y-6">
+            <div class="space-y-2">
+                <span class="theme-text font-bold text-sm">أجمل لوحة في الدنيا</span>
+                <h2 class="font-poetic text-3xl sm:text-5xl font-bold">أحلى صورة ليكي ✨</h2>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <div class="polaroid rounded-2xl transform rotate-1">
+                    <div class="aspect-[4/5] rounded-xl overflow-hidden bg-pink-50 relative flex items-center justify-center">
+                        <img id="best-photo-img" src="" alt="أحلى صورة للملكة ميمو" class="w-full h-full object-cover hidden">
+                        <div id="best-photo-fallback" class="p-6 text-center space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-white/90 flex items-center justify-center text-3xl shadow-sm">👑</div>
+                            <p class="font-bold theme-text text-base">أحلى صورة للملكة ميمو</p>
+                            <p class="text-xs theme-text-muted">أضف رابطها في GIFT_CONFIG أو من أدوات الروابط</p>
+                        </div>
+                    </div>
+                    <p class="font-poetic text-2xl mt-4 text-gray-800">
+                        الصورة دي بالذات بتخطف قلبي كل ما ببصلها ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 6 REASONS I LOVE YOU ==================== -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="theme-text font-bold text-sm">من غير أي تفكير</span>
+                <h2 class="font-poetic text-3xl sm:text-5xl font-bold">أجمل حاجة بحبها فيكي 💫</h2>
+            </div>
+
+            <div id="loves-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ==================== 6. OUR PHOTOS GALLERY ==================== -->
+        <section class="space-y-8">
+            <div class="text-center sm:text-right space-y-1">
+                <span class="theme-text font-bold text-sm">لحظاتنا سوا</span>
+                <h2 class="font-poetic text-3xl sm:text-5xl font-bold">صورنا سوا 📸</h2>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8"></div>
+        </section>
+
+        <!-- ==================== 7. WHATSAPP CHAT MEMORIES ==================== -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="theme-text font-bold text-sm">بداية الحكاية اللي مفيش زيها</span>
+                <h2 class="font-poetic text-3xl sm:text-5xl font-bold">ذكريات رسايلنا 💬❤️</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chat 1: Confession Day (25 June 2026) -->
+                <div class="glass-card rounded-3xl overflow-hidden shadow-lg">
+                    <div class="bg-emerald-700 text-white px-5 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-bold">م</div>
+                            <div>
+                                <div class="font-bold text-sm">الاعتراف الأول 💌</div>
+                                <div class="text-[11px] opacity-85">٢٥ يونيو ٢٠٢٦</div>
+                            </div>
+                        </div>
+                        <i data-lucide="message-circle" class="w-5 h-5 opacity-90"></i>
+                    </div>
+                    <div class="wa-bg p-4 space-y-3 text-sm text-gray-800 max-h-[420px] overflow-y-auto">
+                        <div class="flex justify-start">
+                            <div class="wa-bubble-me p-3 max-w-[88%]">
+                                <div class="text-[11px] font-bold text-emerald-700 mb-1">Mohamed Reda</div>
+                                <p class="leading-relaxed">ماهي أنا في حاجة بقالي كتير نفسي اقولهالك بس مش لاقي وقت ولا حتى طريقة اقولها بس هو شعور حسيتة وهو اني معجب بيكي يمكن علشان احنا شبه بعض في كل حاجة نفس التفكير فا دة مخليني حاسس اننا مكملين لبعض والله دة احساس حسيتة فحبيت اعبر عنه</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="wa-bubble-her p-3 max-w-[88%]">
+                                <div class="text-[11px] font-bold text-rose-600 mb-1">Mahy Hany ❤️</div>
+                                <p class="leading-relaxed">تسلم والله يا رضا انا بعزك جدا وبحترمك جدا ممكن فعلا نبقا شبه بعض في حجات كتير بس خلينا صحاب واخوات برضو حاسه لسه بدري على الارتباط وكده</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-1">١٠:٤٩ ص</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-start">
+                            <div class="wa-bubble-me p-3 max-w-[88%]">
+                                <div class="text-[11px] font-bold text-emerald-700 mb-1">Mohamed Reda</div>
+                                <p class="leading-relaxed">مش عايزك تزعلي مني اني قولت كدة ولا تتغيري في المعاملة ربنا يعلم معزتك عندي واحنا هتفضل صحاب واخوات 🫡🫡</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-1">٢:١٦ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="wa-bubble-her p-3 max-w-[88%]">
+                                <div class="text-[11px] font-bold text-rose-600 mb-1">Mahy Hany ❤️</div>
+                                <p class="leading-relaxed">لا طبعا مافيش مشكله ولا زعل احنا اخوات ومعزتك عندي كبيره والله ودي مشاعرك طبعا ومقدرش ألومك عليها و بحترم صراحتك جدا</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-1">٢:٥٠ م</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat 2: "وانا يلا بقا" Day (7 November 2026) -->
+                <div class="glass-card rounded-3xl overflow-hidden shadow-lg">
+                    <div class="bg-rose-600 text-white px-5 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-bold">👑</div>
+                            <div>
+                                <div class="font-bold text-sm">يوم ما قولتلها بحبك ❤️</div>
+                                <div class="text-[11px] opacity-85">٧ نوفمبر ٢٠٢٦</div>
+                            </div>
+                        </div>
+                        <i data-lucide="heart" class="w-5 h-5 fill-current opacity-90"></i>
+                    </div>
+                    <div class="wa-bg p-4 space-y-2.5 text-sm text-gray-800 max-h-[420px] overflow-y-auto">
+                        <div class="flex justify-start">
+                            <div class="wa-bubble-me px-3.5 py-2 max-w-[80%]">
+                                <p>بحبك ❤️</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٣٤ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="wa-bubble-her px-3.5 py-2 max-w-[80%]">
+                                <p class="font-bold text-rose-600">وانا يلا بقا</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٣٧ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-start">
+                            <div class="wa-bubble-me px-3.5 py-2 max-w-[80%]">
+                                <p>بجد وحياتك.. انا ضربات قلبي ليه زادت</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٣٨ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="wa-bubble-her px-3.5 py-2 max-w-[80%]">
+                                <p>يعم بقا روح ذاكر</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٣٩ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-start">
+                            <div class="wa-bubble-me px-3.5 py-2 max-w-[85%]">
+                                <p>ياااااه يا ماهي انا مش مصدق.. انا هروح اكل الماده وربنا ❤️❤️❤️</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٣٩ م</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="wa-bubble-her px-3.5 py-2 max-w-[85%]">
+                                <p>بس بقا لا أعمل بلوك واختفي</p>
+                                <div class="text-[10px] text-gray-400 text-left mt-0.5">٥:٤٠ م</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. MINYA BOUQUET MEMORY ==================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-dashed theme-border">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="polaroid rounded-2xl transform -rotate-1">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-rose-50 to-pink-100 flex items-center justify-center relative p-4">
+                        <img id="bouquet-img" src="" alt="أول بوكيه ورد" class="w-full h-full object-cover hidden">
+                        <div id="bouquet-placeholder" class="text-center space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-white/85 flex items-center justify-center text-4xl shadow-sm">
+                                💐
+                            </div>
+                            <p class="font-bold theme-text text-sm sm:text-base">مكان محجوز لصورة أول بوكيه ورد</p>
+                            <p class="text-xs opacity-70">أسبوع المنيا — ٢ أكتوبر ٢٠٢٦</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-center md:text-right">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-bg-light theme-text text-xs font-bold">
+                        <span>🌹</span>
+                        <span>٢ أكتوبر ٢٠٢٦</span>
+                    </div>
+                    <h2 class="font-poetic text-3xl sm:text-4xl font-bold leading-snug">
+                        أول مرة أجيبلك بوكيه ورد<br>
+                        <span class="theme-text">علشان أسبوع المنيا 💐</span>
+                    </h2>
+                    <p class="theme-text-muted text-sm sm:text-base leading-relaxed">
+                        علشان أسبوع المنيا لما فضلتي بعيد عني 6 أيام ومشوفتكيش.. كانت أطول 6 أيام عليا، وأحلى يوم لما جبتلك الورد وشوفتك.
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-xs font-bold theme-text opacity-85 pt-1">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>أسبوع المنيا — ٢ أكتوبر ٢٠٢٦</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. SINGLE HEARTFELT LETTER ==================== -->
+        <section class="max-w-3xl mx-auto text-center space-y-6 pb-10">
+            <div class="space-y-2">
+                <span class="theme-text font-bold text-sm">كلام من القلب</span>
+                <h2 class="font-poetic text-3xl sm:text-5xl font-bold">رسالة ليكي 💌</h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl">
+                <button id="toggle-letter-btn" type="button" class="theme-btn px-8 py-4 rounded-2xl font-bold text-lg shadow-lg flex items-center justify-center gap-3 mx-auto">
+                    <i data-lucide="mail-open" class="w-6 h-6"></i>
+                    <span id="letter-btn-text">افتحي الرسالة</span>
+                </button>
+
+                <div id="letter-content" class="letter-content mt-6 text-right">
+                    <div class="bg-white/95 rounded-2xl p-6 sm:p-8 border border-pink-100 shadow-inner leading-loose">
+                        <p class="font-poetic text-xl sm:text-2xl text-gray-800 whitespace-pre-line">الملكة ميمو الغالية،
+
+مش عارف أبدأ منين، بس كل اللي عايز أقولهولك إن وجودك في حياتي هو أجمل حاجة حصلتلي. من يوم ٢ نوفمبر ٢٠٢٥ لما عرفتك، مروراً بيوم ٢٥ يونيو ٢٠٢٦، ولحد أحلى يوم في عمري ٧ نوفمبر ٢٠٢٦ لما قولتيلي "وأنا".
+
+شكراً على ضحكتك، على حنيتك، على نكشك اللي مليان حب، وعلى إنك دايماً سندي وأماني.
+بحبك أكتر ما الكلام يقدر يوصف ❤️
+
+دايماً بتاعك، رضا.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs theme-text-muted opacity-75 pb-8">
+            صُنع بكل حب ❤️ ليكون عالمنا الصغير الخاص
+        </footer>
+    </main>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        /**
+         * Static Gift Configuration:
+         * Edit URLs here so photos remain fixed in the file across devices.
+         */
+        const GIFT_CONFIG = {
+            theme: "rose", // "rose" | "lavender" | "blue" | "sage"
+            bestPhotoUrl: "images/best.webp",
+            bouquetPhotoUrl: "images/bouquet.webp",
+            galleryPhotos: [
+                { src: "images/memory1.webp", caption: "أحلى صورة ليا أنا وإنتِ.. مليانة قرب." },
+                { src: "images/memory2.webp", caption: "الصورة اللي بحس فيها إننا شبه بعض، وإنك نصي التاني." },
+                { src: "images/memory3.webp", caption: "بحب كل وقت بكون فيه معاكي." },
+                { src: "images/memory4.webp", caption: "آخر صورة لينا في ٢٠٢٦." },
+                { src: "images/memory5.webp", caption: "كنت ببص عليكي.. علشان مليش غيرك." },
+                { src: "images/memory6.webp", caption: "بحبك وبحب اليوم ده." },
+                { src: "images/memory7.webp", caption: "كنت بدأت أحبك أوي ساعتها." },
+                { src: "images/memory8.webp", caption: "أول صورة لينا مع بعض." }
+            ],
+            songAudioUrl: "audio/song.mp3"
+        };
+
+        const REASONS_I_LOVE_YOU = [
+            "عينك اللي بتسحرني ولا شعرك ولا شكلك قمر",
+            "إننا فاهمين بعض من غير ما أتكلم",
+            "قلبك الأبيض",
+            "بحب نكشك أوي مليان حب",
+            "بحبك لما بتقوليلي كلمة حلوة",
+            "إنك معتبراني سندك وأمانك"
+        ];
+
+        const DATES = {
+            know: "2025-11-02",
+            confess: "2026-06-25",
+            official: "2026-11-07"
+        };
+
+        /**
+         * Converts a Google Drive share URL (drive.google.com/file/d/ID/view)
+         * into a direct display URL. Returns trimmed input if already direct.
+         */
+        function convertDriveLinkToDirectUrl(url) {
+            if (!url || typeof url !== "string") return "";
+            const trimmed = url.trim();
+            if (!trimmed) return "";
+
+            const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+            }
+
+            const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (trimmed.includes("drive.google.com") && idMatch && idMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+            }
+
+            return trimmed;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove("opacity-0");
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.add("opacity-0"), 2400);
+        }
+
+        function safeRenderIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === "function") {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                // Ignore icon rendering failures safely
+            }
+        }
+
+        function applyTheme(themeName) {
+            const allowed = ["rose", "lavender", "blue", "sage"];
+            const chosen = allowed.includes(themeName) ? themeName : "rose";
+            GIFT_CONFIG.theme = chosen;
+            document.documentElement.setAttribute("data-theme", chosen);
+            refreshConfigSnippet();
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById("hearts-container");
+            if (!container) return;
+            const symbols = ["❤️", "💖", "💕", "💗", "✨"];
+            container.innerHTML = "";
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement("div");
+                el.className = "heart-particle";
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${(i * 7 + (i % 3) * 2) % 98}vw`;
+                el.style.fontSize = `${14 + (i % 4) * 5}px`;
+                el.style.animationDuration = `${11 + (i % 6) * 2}s`;
+                el.style.animationDelay = `${(i % 5) * 1.6}s`;
+                container.appendChild(el);
+            }
+        }
+
+        function renderReasons() {
+            const grid = document.getElementById("loves-grid");
+            if (!grid) return;
+            grid.innerHTML = REASONS_I_LOVE_YOU.map((reason, idx) => `
+                <div class="glass-card rounded-2xl p-6 hover:-translate-y-1 transition duration-300 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full theme-bg-light flex items-center justify-center flex-shrink-0 theme-text font-bold">
+                        ${idx + 1}
+                    </div>
+                    <p class="font-semibold text-base leading-relaxed pt-1">${reason}</p>
+                </div>
+            `).join("");
+        }
+
+        function bindImageWithFallback(imgEl, fallbackEl, rawUrl) {
+            if (!imgEl || !fallbackEl) return;
+            const url = convertDriveLinkToDirectUrl(rawUrl);
+            if (!url) {
+                imgEl.src = "";
+                imgEl.classList.add("hidden");
+                fallbackEl.classList.remove("hidden");
+                return;
+            }
+            imgEl.onload = () => {
+                imgEl.classList.remove("hidden");
+                fallbackEl.classList.add("hidden");
+            };
+            imgEl.onerror = () => {
+                imgEl.classList.add("hidden");
+                fallbackEl.classList.remove("hidden");
+            };
+            imgEl.src = url;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            if (!grid) return;
+            const items = Array.isArray(GIFT_CONFIG.galleryPhotos) ? GIFT_CONFIG.galleryPhotos : [];
+
+            grid.innerHTML = items.map((photo, idx) => {
+                const rot = idx % 2 === 0 ? "-2deg" : "2deg";
+                const directSrc = convertDriveLinkToDirectUrl(photo.src);
+                const caption = photo.caption || "ذكرى حلوة لينا سوا";
+                return `
+                    <div class="polaroid rounded-xl" style="transform: rotate(${rot});">
+                        <div class="aspect-square rounded-lg overflow-hidden bg-pink-50 relative flex items-center justify-center">
+                            <img
+                                src="${directSrc}"
+                                alt="${caption}"
+                                class="w-full h-full object-cover ${directSrc ? "" : "hidden"}"
+                                onload="this.classList.remove('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                                onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="${directSrc ? "hidden" : ""} p-4 text-center space-y-2">
+                                <div class="text-3xl">📸</div>
+                                <p class="text-xs font-bold theme-text">مكان صورة من الألبوم</p>
+                            </div>
+                        </div>
+                        <p class="text-center font-poetic text-xl mt-3 text-gray-800">${caption}</p>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function applyGiftConfig() {
+            applyTheme(GIFT_CONFIG.theme);
+            bindImageWithFallback(
+                document.getElementById("best-photo-img"),
+                document.getElementById("best-photo-fallback"),
+                GIFT_CONFIG.bestPhotoUrl
+            );
+            bindImageWithFallback(
+                document.getElementById("bouquet-img"),
+                document.getElementById("bouquet-placeholder"),
+                GIFT_CONFIG.bouquetPhotoUrl
+            );
+            renderGallery();
+
+            const audioEl = document.getElementById("audio-player");
+            const statusEl = document.getElementById("song-status");
+            const audioUrl = convertDriveLinkToDirectUrl(GIFT_CONFIG.songAudioUrl);
+            if (audioEl) {
+                audioEl.src = audioUrl || "";
+            }
+            if (statusEl) {
+                statusEl.textContent = audioUrl ? "ملف الصوت جاهز للتشغيل" : "أضف رابط MP3 في GIFT_CONFIG للتشغيل المباشر";
+            }
+            refreshConfigSnippet();
+        }
+
+        function refreshConfigSnippet() {
+            const pre = document.getElementById("config-snippet");
+            if (!pre) return;
+            pre.textContent = "const GIFT_CONFIG = " + JSON.stringify(GIFT_CONFIG, null, 2) + ";";
+        }
+
+        function calcDiff(dateStr) {
+            const start = new Date(`${dateStr}T00:00:00`);
+            const now = new Date();
+            if (Number.isNaN(start.getTime())) {
+                return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+            }
+            let diff = Math.max(0, Math.floor((now - start) / 1000));
+            const days = Math.floor(diff / 86400);
+            diff %= 86400;
+            const hours = Math.floor(diff / 3600);
+            diff %= 3600;
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+            return { days, hours, minutes, seconds };
+        }
+
+        function updateCounters() {
+            const love = calcDiff(DATES.official);
+            document.getElementById("cnt-love-days").textContent = love.days;
+            document.getElementById("cnt-love-hours").textContent = love.hours;
+            document.getElementById("cnt-love-minutes").textContent = love.minutes;
+            document.getElementById("cnt-love-seconds").textContent = love.seconds;
+
+            const know = calcDiff(DATES.know);
+            document.getElementById("cnt-know-text").textContent = `${know.days} يوم • ${know.hours} ساعة • ${know.minutes} د`;
+
+            const confess = calcDiff(DATES.confess);
+            document.getElementById("cnt-confess-text").textContent = `${confess.days} يوم • ${confess.hours} ساعة • ${confess.minutes} د`;
+        }
+
+        // Password Lock
+        document.getElementById("unlock-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("password-input").value.trim().toLowerCase();
+            const accepted = ["23/4", "23/04", "2304"];
+            const errorEl = document.getElementById("password-error");
+            const card = document.getElementById("lock-card");
+
+            if (accepted.includes(input)) {
+                const lockScreen = document.getElementById("lock-screen");
+                const mainContent = document.getElementById("main-content");
+                lockScreen.classList.add("opacity-0", "pointer-events-none");
+                mainContent.classList.remove("opacity-0", "pointer-events-none");
+                setTimeout(() => lockScreen.classList.add("hidden"), 650);
+            } else {
+                errorEl.classList.remove("hidden");
+                card.classList.remove("shake");
+                void card.offsetWidth;
+                card.classList.add("shake");
+            }
+        });
+
+        // Theme Switcher Buttons
+        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                applyTheme(btn.getAttribute("data-theme-btn"));
+                showToast("تم تغيير اللون ❤️");
+            });
+        });
+
+        // Collapsed Quick Link Tools
+        const toolsPanel = document.getElementById("link-tools-panel");
+        document.getElementById("toggle-tools-btn").addEventListener("click", () => {
+            toolsPanel.classList.toggle("hidden");
+            safeRenderIcons();
+        });
+        document.getElementById("close-tools-btn").addEventListener("click", () => {
+            toolsPanel.classList.add("hidden");
+        });
+
+        document.getElementById("tool-apply-btn").addEventListener("click", () => {
+            const target = document.getElementById("tool-target").value;
+            const rawInput = document.getElementById("tool-drive-input").value;
+            const converted = convertDriveLinkToDirectUrl(rawInput);
+            if (!converted) {
+                showToast("الصق رابط أولاً");
+                return;
+            }
+
+            if (target === "best") {
+                GIFT_CONFIG.bestPhotoUrl = converted;
+            } else if (target === "bouquet") {
+                GIFT_CONFIG.bouquetPhotoUrl = converted;
+            } else if (target === "gallery") {
+                const emptySlot = GIFT_CONFIG.galleryPhotos.find((item) => !item.src);
+                if (emptySlot) {
+                    emptySlot.src = converted;
+                } else {
+                    GIFT_CONFIG.galleryPhotos.push({ src: converted, caption: "ذكرى حلوة لينا سوا" });
+                }
+            } else if (target === "audio") {
+                GIFT_CONFIG.songAudioUrl = converted;
+            }
+
+            applyGiftConfig();
+            safeRenderIcons();
+            showToast("تم تحويل الرابط وعرضه ✨");
+        });
+
+        document.getElementById("copy-config-btn").addEventListener("click", () => {
+            const text = document.getElementById("config-snippet").textContent || "";
+            try {
+                const helper = document.createElement("textarea");
+                helper.value = text;
+                document.body.appendChild(helper);
+                helper.select();
+                document.execCommand("copy");
+                document.body.removeChild(helper);
+                showToast("تم نسخ GIFT_CONFIG ❤️");
+            } catch (err) {
+                showToast("انسخ الكود يدوياً من الصندوق");
+            }
+        });
+
+        // Audio Player Toggle
+        let isPlaying = false;
+        document.getElementById("play-song-btn").addEventListener("click", async () => {
+            const audio = document.getElementById("audio-player");
+            const vinyl = document.getElementById("vinyl-disc");
+            const textEl = document.getElementById("play-text");
+            const iconEl = document.getElementById("play-icon");
+
+            if (!audio.src) {
+                showToast("أضف رابط MP3 في GIFT_CONFIG أولاً 🎵");
+                return;
+            }
+
+            try {
+                if (isPlaying) {
+                    audio.pause();
+                    vinyl.classList.add("vinyl-paused");
+                    textEl.textContent = "اسمعي الأغنية";
+                    iconEl.setAttribute("data-lucide", "play");
+                    isPlaying = false;
+                } else {
+                    await audio.play();
+                    vinyl.classList.remove("vinyl-paused");
+                    textEl.textContent = "إيقاف مؤقت";
+                    iconEl.setAttribute("data-lucide", "pause");
+                    isPlaying = true;
+                }
+                safeRenderIcons();
+            } catch (err) {
+                showToast("تعذر تشغيل الملف الصوتي");
+            }
+        });
+
+        // Letter Toggle
+        document.getElementById("toggle-letter-btn").addEventListener("click", () => {
+            const content = document.getElementById("letter-content");
+            const textEl = document.getElementById("letter-btn-text");
+            const isOpen = content.classList.toggle("open");
+            textEl.textContent = isOpen ? "اقفلي الرسالة" : "افتحي الرسالة";
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            createFloatingHearts();
+            renderReasons();
+            applyGiftConfig();
+            updateCounters();
+            safeRenderIcons();
+            setInterval(updateCounters, 1000);
+        });
+    </script>
+</body>
+</html>
